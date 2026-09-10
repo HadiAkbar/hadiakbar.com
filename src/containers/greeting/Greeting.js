@@ -43,7 +43,6 @@ export default function Greeting() {
                 {greeting.resumeLink && (
                   <a
                     href={greeting.resumeLink}
-                    download
                     target="_blank"
                     rel="noopener noreferrer"
                     className="download-link-button"
