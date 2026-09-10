@@ -4,6 +4,7 @@
 
 import emoji from "react-easy-emoji";
 import splashAnimation from "./assets/lottie/splashAnimation"; // Rename to your file name for custom animation
+import resumePdf from "./containers/greeting/resume.pdf";
 
 // Splash Screen
 
@@ -25,8 +26,7 @@ const greeting = {
   subTitle: emoji(
     "3rd Year Computer Science Student at University of New Brunswick. Interested in Data Analysis, Machine Learning, and Software Development. Always eager to learn and explore new technologies."
   ),
-  resumeLink:
-    "https://drive.google.com/file/d/1TpeITWaZOhjxtU366XY99KuMMNNuIuQa/view?usp=sharing", // Set to empty to hide the button
+  resumeLink: resumePdf, // Set to empty to hide the button
   displayGreeting: true // Set false to hide this section, defaults to true
 };
 
