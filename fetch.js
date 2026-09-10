@@ -17,9 +17,11 @@ const ERR = {
     "The request to Medium didn't succeed. Check if Medium username in your .env file is correct."
 };
 if (USE_GITHUB_DATA === "true") {
-  if (GITHUB_USERNAME === undefined) {
-    throw new Error(ERR.noUserName);
-  }
+  if (GITHUB_USERNAME === undefined || GITHUB_TOKEN === undefined) {
+    console.warn(
+      `${ERR.noUserName} GitHub profile data will be skipped during the build.`
+    );
+  } else {
 
   console.log(`Fetching profile data for ${GITHUB_USERNAME}`);
   var data = JSON.stringify({
@@ -90,8 +92,9 @@ if (USE_GITHUB_DATA === "true") {
     throw error;
   });
 
-  req.write(data);
-  req.end();
+    req.write(data);
+    req.end();
+  }
 }
 
 if (MEDIUM_USERNAME !== undefined) {
