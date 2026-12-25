@@ -41,7 +41,11 @@ export default function ExperienceCard({cardInfo, isDark}) {
         <img
           crossOrigin={"anonymous"}
           ref={imgRef}
-          className="experience-roundedimg"
+          className={
+            cardInfo.company === "J.D. Irving, Limited"
+              ? "experience-roundedimg experience-roundedimg-irving"
+              : "experience-roundedimg"
+          }
           src={cardInfo.companylogo}
           alt={cardInfo.company}
           onLoad={() => getColorArrays()}

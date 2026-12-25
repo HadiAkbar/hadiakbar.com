@@ -23,7 +23,7 @@ const greeting = {
   username: "Hadi Akbar",
   title: "Hello, I'm Hadi",
   subTitle: emoji(
-    "3rd Year Computer Science Student at University of New Brunswick. Interested in Data Analysis, Machine Learning, and Software Development. Always eager to learn and explore new technologies."
+    "Fourth-year Bachelor of Computer Science (BCS) student at the University of New Brunswick, with a focus on Business Intelligence, Data Analytics, and Machine Learning. My experience includes data visualization, database management, predictive modelling, and cloud technologies. My interests lie in leveraging data to improve business operations and support informed decision-making."
   ),
   resumeLink: `${process.env.PUBLIC_URL}/Hadi Resume.pdf`, // Set to empty to hide the button
   displayGreeting: true // Set false to hide this section, defaults to true
@@ -178,36 +178,18 @@ const workExperiences = {
       ]
     },*/
     {
+      role: "Business Intelligence Co-op",
+      company: "J.D. Irving, Limited",
+      companylogo: require("./assets/images/irvingLogo.png"),
+      date: "Jan 2027 – Present",
+      desc: "Supported the Pulp & Paper Division's BI modernization by helping migrate Tableau reports to Power BI, documenting stakeholder requirements, and developing dashboards that informed business decisions."
+    },
+    {
       role: "Customer Service Representative",
       company: "CircleK",
       companylogo: require("./assets/images/circleklogo.png"), // Add your startup logo here
       date: "Sep 2026 – Present",
-      desc: "Part of the customer service team, assisting customers and ensuring smooth operations.",
-      descBullets: [
-        "Providing excellent customer service and support",
-        "Handling transactions and maintaining store standards"
-      ]
-    },
-    {
-      role: "Team Member",
-      company: "Burger King",
-      companylogo: require("./assets/images/burgerkinglogo.png"),
-      date: "May 2026 – Aug 2026",
-      desc: "Summer Seasonal Team Member, assisting in food preparation and customer service.",
-      descBullets: [
-        "Focused on delivering quality service and maintaining a clean work environment"
-      ]
-    }
-    ,{
-      role: "Store Associate",
-      company: "Giant Tiger",
-      companylogo: require("./assets/images/giantTigerLogo.png"),
-      date: "Sep 2024 – Aug 2026",
-      desc: "Supporting store operations while balancing full-time Computer Science studies.",
-      descBullets: [
-        "Consistently reliable under pressure in a fast-paced retail environment",
-        "Demonstrated strong work ethic and time management"
-      ]
+      desc: "Handled point-of-sale transactions and payment processing while supporting daily customer service operations."
     }
   ]
 };
