@@ -188,7 +188,7 @@ const workExperiences = {
       role: "Customer Service Representative",
       company: "CircleK",
       companylogo: require("./assets/images/circleklogo.png"), // Add your startup logo here
-      date: "Sep 2026 – Present",
+      date: "Aug 2026 – Present",
       desc: "Handled point-of-sale transactions and payment processing while supporting daily customer service operations."
     }
   ]
