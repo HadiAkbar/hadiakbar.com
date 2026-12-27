@@ -7,50 +7,128 @@
   margin-top: 4rem;
 }
 .greet-main {
-  width: 90%;
-  padding: 20px 10px;
-  margin: 0px auto;
+  box-sizing: border-box;
+  width: min(96%, 1440px);
+  padding: 24px 0;
+  margin: 0 auto;
   margin-top: 2rem;
 }
 
 .greeting-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(36px, 5vw, 72px);
+}
+
+.greeting-main > * {
+  min-width: 0;
+}
+
+.greeting-copy {
+  max-width: 680px;
+}
+
+.greeting-eyebrow {
   display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 18px;
+  color: $skillsColor;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.greeting-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $skillsColor;
+  box-shadow: 0 0 0 4px rgba(100, 91, 235, 0.12);
+}
+
+.button-greeting-div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.button-greeting-div > .main-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 13px 20px;
+  border: 1px solid $buttonColor;
+  border-radius: 10px;
+  background: $buttonColor;
+  color: $textColorDark;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  text-transform: none;
+  transition: background-color 180ms ease, border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.button-greeting-div > .main-button:hover {
+  transform: translateY(-2px);
+  border-color: $buttonHover;
+  background: $buttonHover;
+  color: $textColorDark;
+}
+
+.button-greeting-div > .greeting-secondary-button {
+  border-color: rgba(100, 91, 235, 0.28);
+  background: transparent;
+  color: $textColor;
+}
+
+.button-greeting-div > .greeting-secondary-button:hover {
+  background: $buttonColor;
+  color: $textColorDark;
+}
+
+.dark-mode .button-greeting-div > .greeting-secondary-button {
+  color: $textColorDark;
+}
+
+.resume-anchor {
+  height: 0;
+  scroll-margin-top: 120px;
+}
+
+.greeting-text {
+  margin: 0 0 20px;
+  font-size: clamp(48px, 5vw, 64px);
+  line-height: 1.05;
+  color: $textColor !important;
+}
+
+.greeting-text-p {
+  max-width: 640px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.7;
 }
 
 .subTitle {
   color: $subTitle !important;
 }
 
-.greeting-main {
-  display: flex;
+.greeting-socials {
+  margin-top: 24px;
 }
 
-.greeting-main > * {
-  flex: 1;
-  margin-bottom: 30px;
-}
-
-.empty-div {
-  margin-bottom: 40px;
-}
-
-.button-greeting-div {
-  display: flex;
-  margin-top: 40px;
-}
-.download-link-button {
-  text-decoration: none;
-}
-
-.greeting-text {
-  font-size: 70px;
-  line-height: 1.1;
-  color: $textColor !important;
-}
-
-.greeting-text-p {
-  font-size: 30px;
-  line-height: 40px;
+.greeting-socials .icon-button,
+.greeting-socials .icon-button i {
+  margin-bottom: 0;
 }
 
 .greeting-image-div > img {
@@ -58,70 +136,335 @@
   height: auto;
 }
 
-.wave-emoji {
-  animation-duration: 1.8s;
-  animation-iteration-count: infinite;
-  animation-name: wave;
-  display: inline-block;
-  transform-origin: 70% 70%;
+.greeting-image-div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-@keyframes wave {
+.greeting-interactive-doodle {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $skillsColor;
+  cursor: pointer;
+  opacity: 0.82;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 180ms ease, opacity 180ms ease, transform 220ms ease,
+    filter 180ms ease;
+}
+
+.greeting-interactive-doodle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transform-origin: center;
+  transition: transform 220ms ease;
+}
+
+.greeting-interactive-doodle:hover,
+.greeting-interactive-doodle:focus-visible,
+.greeting-interactive-doodle.is-active {
+  z-index: 3;
+  opacity: 1;
+}
+
+.greeting-interactive-doodle:hover {
+  color: $buttonHover;
+  filter: drop-shadow(0 1px 3px rgba(100, 91, 235, 0.22));
+}
+
+.greeting-interactive-doodle:focus-visible {
+  outline: 2px solid $skillsColor;
+  outline-offset: 4px;
+}
+
+.greeting-interactive-doodle.is-active {
+  color: $buttonHover;
+}
+
+.greeting-interactive-doodle.is-active svg {
+  animation: greeting-doodle-pop 460ms ease-out;
+}
+
+.greeting-interactive-doodle--star {
+  top: -10px;
+  left: -18px;
+  width: 52px;
+  height: 52px;
+}
+
+.greeting-interactive-doodle--star:hover svg,
+.greeting-interactive-doodle--star.is-active svg {
+  transform: rotate(18deg) scale(1.06);
+}
+
+.greeting-interactive-doodle--orbit {
+  top: 43%;
+  right: -18px;
+  width: 48px;
+  height: 48px;
+}
+
+.greeting-interactive-doodle--orbit svg {
+  transform: rotate(-28deg);
+}
+
+.greeting-interactive-doodle--orbit:hover svg,
+.greeting-interactive-doodle--orbit.is-active svg {
+  transform: rotate(0) scale(1.06);
+}
+
+.greeting-interactive-doodle--orbit svg circle:last-of-type {
+  fill: currentColor;
+  opacity: 0.55;
+  transition: opacity 180ms ease;
+}
+
+.greeting-interactive-doodle--orbit:hover svg circle:last-of-type,
+.greeting-interactive-doodle--orbit.is-active svg circle:last-of-type {
+  opacity: 1;
+}
+
+.greeting-interactive-doodle--orbit svg circle:first-of-type {
+  transition: fill 180ms ease;
+}
+
+.greeting-interactive-doodle--orbit:hover svg circle:first-of-type,
+.greeting-interactive-doodle--orbit.is-active svg circle:first-of-type {
+  fill: currentColor;
+}
+
+.greeting-interactive-doodle--spark {
+  bottom: 4%;
+  left: -16px;
+  width: 44px;
+  height: 44px;
+}
+
+.greeting-interactive-doodle--spark:hover svg,
+.greeting-interactive-doodle--spark.is-active svg {
+  transform: rotate(45deg) scale(1.06);
+}
+
+.greeting-interactive-doodle--star:hover svg path,
+.greeting-interactive-doodle--star.is-active svg path,
+.greeting-interactive-doodle--orbit:hover svg ellipse,
+.greeting-interactive-doodle--orbit.is-active svg ellipse,
+.greeting-interactive-doodle--spark:hover svg path,
+.greeting-interactive-doodle--spark.is-active svg path {
+  stroke-width: 3.5;
+}
+
+.dark-mode .greeting-interactive-doodle {
+  color: #a8a3ff;
+}
+
+.dark-mode .greeting-interactive-doodle:hover,
+.dark-mode .greeting-interactive-doodle.is-active {
+  color: #d0cdff;
+}
+
+@keyframes greeting-doodle-pop {
   0% {
-    transform: rotate(0deg);
+    transform: scale(0.72) rotate(-18deg);
   }
-  10% {
-    transform: rotate(-10deg);
-  }
-  20% {
-    transform: rotate(12deg);
-  }
-  30% {
-    transform: rotate(-10deg);
-  }
-  40% {
-    transform: rotate(9deg);
-  }
-  50% {
-    transform: rotate(0deg);
+  70% {
+    transform: scale(1.2) rotate(8deg);
   }
   100% {
-    transform: rotate(0deg);
+    transform: scale(1) rotate(0);
   }
 }
 
-/* Media Query */
-@media (max-width: 1380px) {
-  .greeting-text {
-    font-size: 50px;
+.greeting-portrait-wrap {
+  position: relative;
+  width: 80%;
+  max-width: 430px;
+}
+
+.greeting-portrait-wrap > .greeting-portrait {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  border-radius: 24px;
+}
+
+.greeting-doodle {
+  position: absolute;
+  z-index: 0;
+  top: -8%;
+  left: -12%;
+  width: 124%;
+  height: 116%;
+  overflow: visible;
+  color: #645beb;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: doodle-drift 8s ease-in-out infinite;
+}
+
+.greeting-doodle path,
+.greeting-doodle circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes doodle-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-1deg);
   }
-  .greeting-text-p {
-    font-size: 20px;
+  50% {
+    transform: translate(4px, -8px) rotate(1deg);
   }
 }
-@media (max-width: 768px) {
-  .button-greeting-div {
-    justify-content: space-around;
+
+@media (prefers-reduced-motion: reduce) {
+  .greeting-doodle {
+    animation: none;
   }
+
+  .greeting-interactive-doodle,
+  .greeting-interactive-doodle svg {
+    transition: none;
+  }
+
+  .greeting-interactive-doodle.is-active svg {
+    animation: none;
+  }
+
+  .greeting-interactive-doodle:hover,
+  .greeting-interactive-doodle.is-active {
+    transform: none;
+  }
+
+  .greeting-interactive-doodle:hover svg,
+  .greeting-interactive-doodle.is-active svg {
+    transform: none;
+  }
+}
+
+.greeting-code-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  padding: 4px 9px;
+  border: 1px solid rgba(100, 91, 235, 0.24);
+  border-radius: 9px;
+  background: rgba(100, 91, 235, 0.08);
+  color: $skillsColor;
+  font-family: monospace;
+  font-size: 0.36em;
+  font-weight: 700;
+  letter-spacing: -0.08em;
+  line-height: 1.4;
+  vertical-align: 0.25em;
+}
+
+@media (max-width: 1000px) and (min-width: 769px) {
+  .greeting-main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 32px;
+  }
+
   .greeting-text {
-    font-size: 30px;
+    font-size: clamp(44px, 5.2vw, 52px);
+  }
+
+  .greeting-text-p {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  .greet-main {
+    width: min(92%, 600px);
+    padding: 18px 0;
+  }
+
+  .greeting-text {
+    font-size: clamp(34px, 9vw, 42px);
     text-align: center;
   }
+
+  .greeting-eyebrow {
+    justify-content: center;
+    font-size: 10px;
+  }
+
+  .greeting-code-mark {
+    margin-left: 5px;
+    padding: 3px 6px;
+  }
+
   .greeting-text-p {
     font-size: 16px;
-    line-height: normal;
+    line-height: 1.65;
     text-align: center;
+    margin: 0 auto;
   }
+
   .greeting-main {
     display: block;
   }
+
+  .button-greeting-div {
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .greeting-socials {
+    margin-top: 20px;
+  }
+
   .greeting-image-div {
-    height: 256px;
+    margin-top: 36px;
+  }
+
+  .greeting-portrait-wrap {
+    width: min(80%, 340px);
+  }
+
+  .greeting-interactive-doodle--star {
+    width: 40px;
+    height: 40px;
+  }
+
+  .greeting-interactive-doodle--orbit {
+    width: 36px;
+    height: 36px;
+  }
+
+  .greeting-interactive-doodle--spark {
+    width: 34px;
+    height: 34px;
   }
 }
 
 @media (max-width: 320px) {
-  .main {
+  .greet-main {
     width: auto;
+    padding-right: 15px;
+    padding-left: 15px;
   }
 }

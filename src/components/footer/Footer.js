@@ -12,7 +12,18 @@ export default function Footer() {
         <p className={isDark ? "dark-mode footer-text" : "footer-text"}>
           {emoji("Made with ❤️ by Hadi Akbar")}
         </p>
-        
+        <p
+          className={isDark ? "dark-mode footer-copyright" : "footer-copyright"}
+        >
+          © {new Date().getFullYear()}{" "}
+          <a
+            href="https://hasoftwares.com.pk"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            HA Softwares
+          </a>
+        </p>
       </div>
     </Fade>
   );

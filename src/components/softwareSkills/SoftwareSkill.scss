@@ -1,31 +1,66 @@
 @import "../../_globalColor";
 
 .dev-icons {
-  padding-left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 0;
   list-style: none;
-  font-size: 3rem;
-  margin-bottom: 0px;
-  margin-top: 0px;
-  text-align: center;
+  margin: 0;
 }
 
 .software-skill-inline {
-  display: inline-block;
-  margin-right: 20px;
-  margin-bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: 1px solid rgba(25, 30, 45, 0.1);
+  border-radius: 999px;
+  background: $lightBackground1;
+  transition: transform 180ms ease, border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .software-skill-inline > i {
-  color: $subTitle;
+  color: $skillsColor;
+  font-size: 18px;
+  transition: color 180ms ease;
 }
 
-.software-skill-inline > i:hover {
-  color: $skillsColor;
-}
 .software-skill-inline > p {
-  color: $subTitle;
-  font-size: 10px;
+  margin: 0;
+  color: $cardSubtitle;
+  font-size: 15px;
+  font-weight: 500;
 }
-.software-skill-inline > i:hover ~ p {
+
+.software-skill-inline:hover {
+  transform: translateY(-2px);
+  border-color: rgba(100, 91, 235, 0.38);
+  box-shadow: 0 6px 16px rgba(27, 31, 48, 0.08);
+}
+
+.software-skill-inline:hover > i,
+.software-skill-inline:hover > p {
   color: $skillsColor;
+}
+
+.dark-mode .software-skill-inline {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.dark-mode .software-skill-inline > p {
+  color: #c4cada;
+}
+
+@media (max-width: 600px) {
+  .dev-icons {
+    gap: 9px;
+  }
+
+  .software-skill-inline {
+    padding: 10px 14px;
+  }
 }

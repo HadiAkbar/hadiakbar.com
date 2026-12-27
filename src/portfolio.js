@@ -47,11 +47,25 @@ const socialMediaLinks = {
 
 const skillsSection = {
   title: "What I do",
-  subTitle: "My Tech Stack incudes the following!",
-  skills: [
-    
+  subTitle:
+    "Turning data into clearer decisions through business intelligence, analytics, and machine learning.",
+  focusAreas: [
+    {
+      title: "Business Intelligence",
+      description:
+        "Building dashboards and reports that connect stakeholder needs to actionable insights."
+    },
+    {
+      title: "Data Analytics",
+      description:
+        "Using databases and visualizations to uncover patterns and support better decisions."
+    },
+    {
+      title: "Machine Learning",
+      description:
+        "Applying predictive models to classification and real-world data problems."
+    }
   ],
-
 
   /* Make Sure to include correct Font Awesome Classname to view your icon
 https://fontawesome.com/icons?d=gallery */
@@ -59,54 +73,77 @@ https://fontawesome.com/icons?d=gallery */
   softwareSkills: [
     {
       skillName: "html-5",
+      displayName: "HTML5",
       fontAwesomeClassname: "fab fa-html5"
     },
     {
       skillName: "css3",
+      displayName: "CSS3",
       fontAwesomeClassname: "fab fa-css3-alt"
     },
     {
       skillName: "sass",
+      displayName: "Sass",
       fontAwesomeClassname: "fab fa-sass"
     },
     {
       skillName: "JavaScript",
+      displayName: "JavaScript",
       fontAwesomeClassname: "fab fa-js"
     },
     {
       skillName: "reactjs",
+      displayName: "React",
       fontAwesomeClassname: "fab fa-react"
     },
     {
       skillName: "nodejs",
+      displayName: "Node.js",
       fontAwesomeClassname: "fab fa-node"
     },
     {
       skillName: "swift",
+      displayName: "Swift",
       fontAwesomeClassname: "fab fa-swift"
     },
     {
       skillName: "npm",
+      displayName: "npm",
       fontAwesomeClassname: "fab fa-npm"
     },
     {
       skillName: "sql-database",
+      displayName: "SQL",
       fontAwesomeClassname: "fas fa-database"
     },
     {
+      skillName: "power-bi",
+      displayName: "Power BI",
+      fontAwesomeClassname: "fas fa-chart-bar"
+    },
+    {
+      skillName: "tableau",
+      displayName: "Tableau",
+      fontAwesomeClassname: "fas fa-chart-pie"
+    },
+    {
       skillName: "aws",
+      displayName: "AWS",
       fontAwesomeClassname: "fab fa-aws"
     },
     {
       skillName: "firebase",
+      displayName: "Firebase",
       fontAwesomeClassname: "fas fa-fire"
     },
     {
       skillName: "python",
+      displayName: "Python",
       fontAwesomeClassname: "fab fa-python"
     },
     {
       skillName: "docker",
+      displayName: "Docker",
       fontAwesomeClassname: "fab fa-docker"
     }
   ],
@@ -133,33 +170,28 @@ const educationInfo = {
   ]
 };
 
-
-
 const techStack = {
   viewSkillBars: true,
   experience: [
     {
-      Stack: "Machine Learning & Python",
-      progressPercentage: "80%"
-    },
-
-    {
-      Stack: "x86 Assembly & C",
-      progressPercentage: "75%"
-    },
-
-    {
-      Stack: "SQL & Databases",
+      Stack: "Business Intelligence (Power BI & Tableau)",
       progressPercentage: "85%"
     },
     {
-      Stack: "Frontend (HTML, CSS, JS)",
-      progressPercentage: "90%"
+      Stack: "Python & Data Analytics",
+      progressPercentage: "80%"
+    },
+    {
+      Stack: "SQL & Data Management",
+      progressPercentage: "85%"
+    },
+    {
+      Stack: "Machine Learning & Predictive Modeling",
+      progressPercentage: "75%"
     }
   ],
   displayCodersrank: false
 };
-
 
 // Work experience section
 
@@ -194,12 +226,11 @@ const workExperiences = {
   ]
 };
 
-
 /* Your Open Source Section to View Your Github Pinned Projects
 To know how to get github key look at readme.md */
 
 const openSource = {
-  showGithubProfile: "true", // Set true or false to show Contact profile using Github, defaults to true
+  showGithubProfile: "false", // Set true when public/profile.json is generated during build
   display: true // Set false to hide this section, defaults to true
 };
 
@@ -262,7 +293,6 @@ const bigProjects = {
   display: true // Set false to hide this section
 };
 
-
 // Achievement Section
 // Include certificates, talks etc
 
@@ -287,14 +317,13 @@ const achievementSection = {
   display: true
 };
 
-
 // Blogs Section
 
 const blogSection = {
   title: "Blogs",
   subtitle:
     "With Love for Developing cool stuff, I love to write and teach others what I have learnt.",
-  displayMediumBlogs: "true", // Set true to display fetched medium blogs instead of hardcoded ones
+  displayMediumBlogs: "false", // Set true when public/blogs.json is generated during build
   blogs: [
     {
       url: "https://blog.usejournal.com/create-a-google-assistant-action-and-win-a-google-t-shirt-and-cloud-credits-4a8d86d76eae",

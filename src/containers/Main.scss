@@ -5,3 +5,300 @@
   color: white;
   transition: "0.1s";
 }
+
+.site-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+.site-content {
+  position: relative;
+  z-index: 1;
+}
+
+.site-doodle-layer {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  color: $skillsColor;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.dark-mode .site-doodle-layer {
+  opacity: 0.32;
+}
+
+.site-doodle {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: site-doodle-float 12s ease-in-out infinite;
+}
+
+.site-doodle--spiral {
+  top: 5%;
+  left: 3%;
+  width: 46px;
+  animation-delay: -3s;
+}
+
+.site-doodle--star {
+  top: 15%;
+  right: 8%;
+  width: 50px;
+  animation-direction: reverse;
+  animation-delay: -6s;
+}
+
+.site-doodle--wave {
+  top: 30%;
+  left: 6%;
+  width: 64px;
+  animation-delay: -8s;
+}
+
+.site-doodle--orbit {
+  top: 45%;
+  right: 4%;
+  width: 48px;
+  animation-direction: reverse;
+  animation-delay: -4s;
+}
+
+.site-doodle--spark {
+  top: 61%;
+  left: 3.5%;
+  width: 38px;
+  animation-delay: -2s;
+}
+
+.site-doodle--loop {
+  top: 76%;
+  right: 8%;
+  width: 58px;
+  animation-direction: reverse;
+  animation-delay: -7s;
+}
+
+.site-doodle--star-small {
+  top: 91%;
+  left: 48%;
+  width: 36px;
+  animation-delay: -5s;
+}
+
+@keyframes site-doodle-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(5deg);
+  }
+}
+
+.site-bruce-flight-layer {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.site-bruce-flight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 76px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0.9;
+  animation: site-bruce-flight 28s ease-in-out infinite;
+  animation-delay: -10s;
+}
+
+.site-bruce-flight:hover,
+.site-bruce-flight:focus-visible {
+  animation-play-state: paused;
+}
+
+.site-bruce-flight:focus-visible {
+  outline: 3px solid $skillsColor;
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.site-bruce-greeting {
+  position: absolute;
+  right: 70%;
+  bottom: 72%;
+  width: max-content;
+  max-width: min(220px, calc(100vw - 24px));
+  padding: 8px 12px;
+  border: 1px solid rgba(100, 91, 235, 0.25);
+  border-radius: 16px 16px 3px 16px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(27, 41, 67, 0.18);
+  color: #252532;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.site-bruce-flight .bruce-bird {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 4px 6px rgba(27, 41, 67, 0.14));
+}
+
+.site-bruce-flight .bruce-wing {
+  transform-box: fill-box;
+  transform-origin: 78% 30%;
+  animation: bruce-flap 440ms ease-in-out infinite;
+}
+
+@keyframes bruce-flap {
+  0%,
+  100% {
+    transform: rotate(-24deg) scaleY(0.88);
+  }
+  50% {
+    transform: rotate(25deg) scaleY(1.08);
+  }
+}
+
+@keyframes site-bruce-flight {
+  0% {
+    transform: translate3d(60vw, 18vh, 0) rotate(-8deg) scale(0.85);
+  }
+  25% {
+    transform: translate3d(17vw, 34vh, 0) rotate(9deg) scale(0.95);
+  }
+  50% {
+    transform: translate3d(72vw, 51vh, 0) rotate(-7deg) scale(0.88);
+  }
+  75% {
+    transform: translate3d(38vw, 73vh, 0) rotate(10deg) scale(0.92);
+  }
+  100% {
+    transform: translate3d(60vw, 18vh, 0) rotate(-8deg) scale(0.85);
+  }
+}
+
+.scroll-progress {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, $skillsColor, $buttonHover);
+  pointer-events: none;
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+}
+
+@media (max-width: 768px) {
+  .site-doodle-layer {
+    opacity: 0.2;
+  }
+
+  .dark-mode .site-doodle-layer {
+    opacity: 0.24;
+  }
+
+  .site-doodle--spiral {
+    left: 2%;
+    width: 34px;
+  }
+
+  .site-doodle--star {
+    right: 3%;
+    width: 38px;
+  }
+
+  .site-doodle--wave {
+    left: 2%;
+    width: 48px;
+  }
+
+  .site-doodle--orbit {
+    right: 2%;
+    width: 36px;
+  }
+
+  .site-doodle--spark {
+    left: 2%;
+    width: 30px;
+  }
+
+  .site-doodle--loop {
+    right: 3%;
+    width: 42px;
+  }
+
+  .site-doodle--star-small {
+    width: 30px;
+  }
+
+  .site-bruce-flight {
+    width: 56px;
+    animation-name: site-bruce-flight-mobile;
+  }
+
+  .site-bruce-greeting {
+    right: 55%;
+    max-width: min(220px, calc(100vw - 24px));
+    font-size: 12px;
+  }
+
+  @keyframes site-bruce-flight-mobile {
+    0% {
+      transform: translate3d(56vw, 18vh, 0) rotate(-8deg) scale(0.85);
+    }
+    25% {
+      transform: translate3d(8vw, 34vh, 0) rotate(9deg) scale(0.95);
+    }
+    50% {
+      transform: translate3d(68vw, 51vh, 0) rotate(-7deg) scale(0.88);
+    }
+    75% {
+      transform: translate3d(30vw, 73vh, 0) rotate(10deg) scale(0.92);
+    }
+    100% {
+      transform: translate3d(56vw, 18vh, 0) rotate(-8deg) scale(0.85);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-doodle {
+    animation: none;
+  }
+
+  .site-bruce-flight {
+    top: 24vh;
+    left: min(60vw, calc(100vw - 80px));
+    width: 72px;
+    animation: none;
+  }
+
+  .site-bruce-flight .bruce-wing {
+    animation: none;
+  }
+}

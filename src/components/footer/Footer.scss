@@ -5,6 +5,27 @@
   color: $subTitle !important;
 }
 
+.footer-copyright {
+  margin: 8px 0 0;
+  color: $subTitle;
+  font-size: 14px;
+  text-align: center;
+}
+
+.footer-copyright a {
+  color: $skillsColor;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-copyright a:hover {
+  text-decoration: underline;
+}
+
+.dark-mode .footer-copyright a {
+  color: #aaa4ff;
+}
+
 .dark-mode {
   color: $textColorDark !important;
 }
